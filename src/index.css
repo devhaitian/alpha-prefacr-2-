@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Smooth Kinetic Scrolling and High-Performance Font Smoothing */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid hardware accelerated transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Override default duration for smooth theme transitions */
+html, body, nav, footer, div, section, p, span, h1, h2, h3, h4, h5, h6, select, input, textarea {
+  transition-duration: 300ms !important;
+}
+
+/* GPU hardware acceleration for custom animated containers & overlays */
+.motion-gpu,
+.bg-glass,
+.bg-hero-gradient,
+.bg-mixed-gradient,
+.bg-gold-gradient {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Alpha Prefac Brand Colors */
+  --color-blue-deep: #0D1E5A;
+  --color-blue-royal: #1B3A8F;
+  --color-blue-medium: #2952CC;
+  --color-gold-dark: #B8860B;
+  --color-gold-primary: #D4AF37;
+  --color-gold-light: #F0D060;
+  --color-black-pure: #050D1F;
+  --color-white-pure: #FFFFFF;
+  --color-white-soft: #F0F4FF;
+
+  /* Redefining cyan family for gold-compatibility as a fallback */
+  --color-cyan-50: #fefbeb;
+  --color-cyan-100: #fef3c7;
+  --color-cyan-200: #fde68a;
+  --color-cyan-300: #fcd34d;
+  --color-cyan-400: #D4AF37; /* Map to gold-primary */
+  --color-cyan-500: #B8860B; /* Map to gold-dark */
+  --color-cyan-600: #b45309;
+  --color-cyan-700: #78350f;
+  --color-cyan-800: #451a03;
+  --color-cyan-900: #0D1E5A;
+  --color-cyan-950: #050D1F;
+
+  /* Mapping indigo for legacy compliance */
+  --color-indigo-400: #D4AF37;
+  --color-indigo-500: #B8860B;
+  --color-indigo-600: #78350f;
+  --color-indigo-950: #050D1F;
+}
+
+@layer utilities {
+  .bg-glass {
+    background-color: rgba(13, 30, 90, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.155);
+  }
+
+  /* Official Brand Gradients */
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, #050D1F 0%, #0D1E5A 40%, #1B3A8F 70%, #2952CC 100%) !important;
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #F0D060 100%) !important;
+  }
+
+  .bg-mixed-gradient {
+    background: linear-gradient(135deg, #0D1E5A 0%, #1B3A8F 60%, #D4AF37 100%) !important;
+  }
+
+  .bg-card-gradient {
+    background: linear-gradient(180deg, #0D1E5A 0%, #050D1F 100%) !important;
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #FFFFFF, #D4AF37) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* Highlight Shadows and Glows */
+  .shadow-gold-btn {
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3) !important;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25), 0 0 40px rgba(212, 175, 55, 0.08) !important;
+  }
+
+  .separator-gold {
+    width: 60px;
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #F0D060 100%);
+    height: 3px;
+    border-radius: 2px;
+    margin: 16px auto;
+  }
+}
+
+/* ==========================================================================
+   POLISHED SLATE LIGHT MODE THEME overrides (Activating when HTML lacks .dark)
+   ========================================================================== */
+
+html:not(.dark) {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+  color-scheme: light;
+
+  /* Invert all default Tailwind slate colors for perfect light mode mapping */
+  --color-slate-50: #020617;
+  --color-slate-100: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+
+  /* Invert default gray colors similarly */
+  --color-gray-50: #030712;
+  --color-gray-100: #111827;
+  --color-gray-200: #1f2937;
+  --color-gray-300: #374151;
+  --color-gray-400: #4b5563;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #9ca3af;
+  --color-gray-700: #d1d5db;
+  --color-gray-800: #e5e7eb;
+  --color-gray-900: #f3f4f6;
+  --color-gray-950: #f9fafb;
+
+  /* Brand basic custom colors inverting for light mode */
+  --color-black-pure: #f8fafc;     /* Canvas bg */
+  --color-blue-deep: #ffffff;      /* Card bg */
+  --color-blue-royal: #f1f5f9;     /* Sections border / tabs */
+  --color-blue-medium: #cbd5e1;    /* Active toggle buttons */
+  --color-white-pure: #0f172a;     /* Dark text */
+  --color-white-soft: #1e293b;     /* Darker grey text */
+
+  /* Gold mapping for accessible contrast */
+  --color-gold-dark: #854d0e;
+  --color-gold-primary: #854d0e;
+  --color-gold-light: #a16207;
+
+  /* Legacy compatibility alignments */
+  --color-cyan-50: #020617;
+  --color-cyan-100: #0f172a;
+  --color-cyan-200: #1e293b;
+  --color-cyan-300: #334155;
+  --color-cyan-400: #854d0e;
+  --color-cyan-500: #a16207;
+  --color-cyan-900: #ffffff;
+  --color-cyan-950: #f8fafc;
+}
+
+html:not(.dark) body {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+}
+
+/* Base Canvas & Background Block overrides */
+html:not(.dark) .min-h-screen,
+html:not(.dark) .bg-black-pure,
+html:not(.dark) .bg-slate-950,
+html:not(.dark) [class*="bg-black-pure"],
+html:not(.dark) [class*="bg-[#070b19]"],
+html:not(.dark) [class*="bg-[#0f172a]"],
+html:not(.dark) [class*="bg-[#0a0f24]"],
+html:not(.dark) [class*="bg-[#080b18]"],
+html:not(.dark) [class*="bg-[#050D1F]"] {
+  background-color: #f8fafc !important;
+}
+
+/* Card components & containers (bg-glass, bg-[#0b1026], bg-[#0D1E5A], bg-[#1B3A8F]) */
+html:not(.dark) .bg-glass,
+html:not(.dark) .bg-slate-900\/40,
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-slate-900\/60,
+html:not(.dark) .bg-slate-800,
+html:not(.dark) [class*="bg-glass"],
+html:not(.dark) [class*="bg-[#0b1026]"],
+html:not(.dark) [class*="bg-[#0D1E5A]"],
+html:not(.dark) [class*="bg-[#1B3A8F]"],
+html:not(.dark) [class*="bg-blue-deep"],
+html:not(.dark) [class*="bg-blue-royal"],
+html:not(.dark) [class*="bg-blue-medium"],
+html:not(.dark) [id^="event-row-"] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Form controls, input elements, dropdowns */
+html:not(.dark) input,
+html:not(.dark) textarea,
+html:not(.dark) select {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Comprehensive Text & Contrast Rules to turn all white/slate texts to black/dark slate */
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) h6,
+html:not(.dark) .text-white,
+html:not(.dark) [class*="text-slate-50"],
+html:not(.dark) [class*="text-slate-100"],
+html:not(.dark) [class*="text-slate-200"],
+html:not(.dark) [class*="text-slate-300"],
+html:not(.dark) [class*="text-slate-400"] {
+  color: #0f172a !important;
+}
+
+html:not(.dark) p,
+html:not(.dark) div:not(.bg-gold-gradient):not(.text-gold-primary):not(.text-gold-light) > span:not(.text-gold-primary):not(.text-gold-gradient):not(.text-gold-light):not(.text-emerald-400):not(.text-red-400),
+html:not(.dark) label,
+html:not(.dark) li,
+html:not(.dark) td,
+html:not(.dark) th,
+html:not(.dark) [class*="text-slate-500"],
+html:not(.dark) [class*="text-slate-600"] {
+  color: #334155 !important;
+}
+
+/* Ensure golden contrast highlights and brand status accents remain readable */
+html:not(.dark) .text-gold-light,
+html:not(.dark) .text-gold-primary,
+html:not(.dark) [class*="text-[#F0D060]"],
+html:not(.dark) [class*="text-[#F0F4FF]"] {
+  color: #854d0e !important; /* Elegant deep golden bronze for beautiful contrast */
+}
+
+html:not(.dark) .text-blue-deep {
+  color: #0d1e5a !important; /* Lock text color for gold button text descriptions */
+}
+
+/* Divider lines, borders and spacers alignment */
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-850,
+html:not(.dark) .border-slate-700,
+html:not(.dark) [class*="border-slate-"] {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) [class*="divide-slate-"] > * {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) [class*="border-gold-primary"] {
+  border-color: rgba(133, 77, 14, 0.2) !important;
+}
+
+html:not(.dark) [class*="bg-slate-950/80"],
+html:not(.dark) .fixed.inset-0.bg-slate-950\/80 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+/* Premium Brand Gradients Mapping for Light Mode */
+html:not(.dark) .bg-hero-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+}
+html:not(.dark) .bg-card-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+}
+html:not(.dark) .bg-mixed-gradient {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 60%, rgba(133,77,14,0.08) 100%) !important;
+}
+
+/* High-contrast accessible text gradients */
+html:not(.dark) .text-gold-gradient {
+  background: linear-gradient(135deg, #0d1e5a, #854d0e) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Navbar specific light-mode override adjustments */
+html:not(.dark) nav {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html:not(.dark) nav a:not([id="navbar-signup-btn"]) {
+  color: #475569 !important;
+}
+
+html:not(.dark) nav a:not([id="navbar-signup-btn"]):hover {
+  color: #854d0e !important;
+}
+
+html:not(.dark) nav a.text-cyan-400 {
+  color: #854d0e !important;
+  font-weight: 600 !important;
+}
+
+html:not(.dark) nav [id="navbar-signup-btn"] {
+  background-color: #854d0e !important;
+  color: #ffffff !important;
+}
+
+html:not(.dark) nav [id="navbar-signup-btn"]:hover {
+  background-color: #a16207 !important;
+}
+
+html:not(.dark) footer {
+  background-color: #f1f5f9 !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+

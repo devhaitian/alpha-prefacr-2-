@@ -1,0 +1,6 @@
+{
+  "name": "Alpha PREFAC",
+  "description": "Plateforme complète de coaching académique, d'admission universitaire et de suivi pour les étudiants d'Alpha PREFAC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

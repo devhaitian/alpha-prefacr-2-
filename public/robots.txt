@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin/
+Disallow: /verify-otp
+
+Sitemap: https://alpha-prefac.com/sitemap.xml
